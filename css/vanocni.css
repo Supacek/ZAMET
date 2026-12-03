@@ -1,88 +1,112 @@
 /* ==========================================================
-   ZAMET – VÁNOČNÍ TÉMA 2026 / verze 3
-   Doplňkový stylesheet: načíst ZA css/style.css
-   Zachovává rozměry, rozložení, JS, prezentace i 4K breakpointy.
+   ZAMET – VÁNOČNÍ TÉMA 2026 / V7
+   Doplňkový CSS soubor – načíst ZA css/style.css
+
+   Zachovává původní rozměry a rozložení V12.
+   Efekty jsou pouze CSS: sníh, jemné hvězdy a světelný řetěz.
    ========================================================== */
 
 :root {
-    --xmas-navy: #06172f;
-    --xmas-blue: #0a2850;
-    --xmas-green: #123d35;
-    --xmas-green-light: #1b5944;
-    --xmas-gold: #e4c47d;
-    --xmas-red: #d96862;
-    --xmas-ice: #9de3f3;
+    --xmas-navy: #082441;
+    --xmas-blue: #123b63;
+    --xmas-blue-deep: #071d37;
+    --xmas-gold: #e8c77f;
+    --xmas-ice: #9de8f4;
 }
 
-/* LEVÝ PANEL – zimní modř se zelenými a zlatými tóny */
+/* ----------------------------------------------------------
+   LEVÝ PANEL – zimní modrá s decentními vánočními odlesky
+   ---------------------------------------------------------- */
 #sidebar {
     position: relative;
     isolation: isolate;
-    border-right: 2px solid rgba(228, 196, 125, .72);
+    border-right: 1px solid rgba(232, 199, 127, .48);
     background:
-        radial-gradient(circle at 8% 5%, rgba(40, 105, 78, .50), transparent 28%),
-        radial-gradient(circle at 92% 92%, rgba(139, 55, 55, .22), transparent 30%),
-        radial-gradient(circle, rgba(255,255,255,.13) 1px, transparent 1.8px) 0 0 / 82px 94px,
-        linear-gradient(155deg, #123d52 0%, #09294b 44%, #04152d 100%);
+        radial-gradient(ellipse at 12% 0%, rgba(35, 113, 104, .28), transparent 38%),
+        linear-gradient(155deg, #123f67 0%, #0b2d50 52%, #061a33 100%);
     box-shadow:
-        inset -1px 0 rgba(255,255,255,.08),
-        10px 0 30px rgba(0,0,0,.46);
+        inset -1px 0 rgba(255,255,255,.07),
+        10px 0 28px rgba(0,0,0,.38);
 }
 
-/* Světelný řetěz podél horní hrany panelu */
+/* Světelný řetěz podél horní hrany sidebaru */
 #sidebar::before {
     content: "";
     position: absolute;
     z-index: 8;
     pointer-events: none;
-    top: 3px;
-    left: 22px;
-    right: 22px;
-    height: 15px;
-    border-top: 1px solid rgba(228,196,125,.65);
+    top: 4px;
+    left: 20px;
+    right: 20px;
+    height: 13px;
+    border-top: 1px solid rgba(232,199,127,.55);
     border-radius: 50% 50% 0 0;
     background:
-        radial-gradient(circle at 8% 70%, #f5d98d 0 3px, transparent 4.5px),
-        radial-gradient(circle at 25% 35%, #e66c64 0 3px, transparent 4.5px),
-        radial-gradient(circle at 43% 72%, #73d49b 0 3px, transparent 4.5px),
-        radial-gradient(circle at 62% 35%, #f5d98d 0 3px, transparent 4.5px),
-        radial-gradient(circle at 80% 72%, #e66c64 0 3px, transparent 4.5px),
-        radial-gradient(circle at 96% 35%, #73d49b 0 3px, transparent 4.5px);
-    filter: drop-shadow(0 0 4px rgba(228,196,125,.65));
-    animation: zamet-garland-twinkle 2.8s ease-in-out infinite alternate;
+        radial-gradient(circle at 8% 70%, #f5d98d 0 2.5px, transparent 4px),
+        radial-gradient(circle at 25% 35%, #e77970 0 2.5px, transparent 4px),
+        radial-gradient(circle at 43% 70%, #82d8a4 0 2.5px, transparent 4px),
+        radial-gradient(circle at 62% 35%, #f5d98d 0 2.5px, transparent 4px),
+        radial-gradient(circle at 80% 70%, #e77970 0 2.5px, transparent 4px),
+        radial-gradient(circle at 96% 35%, #82d8a4 0 2.5px, transparent 4px);
+    filter: drop-shadow(0 0 3px rgba(232,199,127,.45));
+    animation: zamet-garland 3.2s ease-in-out infinite alternate;
 }
 
-/* Malá hvězda v horním pravém rohu panelu */
 #sidebar::after {
     content: "✦";
     position: absolute;
     z-index: 8;
     pointer-events: none;
     top: 18px;
-    right: 24px;
-    color: rgba(245, 220, 159, .9);
-    font-size: 15px;
-    text-shadow: 0 0 9px rgba(245,220,159,.65);
-    animation: zamet-star-twinkle 2.2s ease-in-out infinite;
+    right: 22px;
+    color: rgba(245,220,159,.78);
+    font-size: 13px;
+    text-shadow: 0 0 7px rgba(245,220,159,.5);
+    animation: zamet-star-twinkle 3.4s ease-in-out infinite;
 }
 
-/* Karty – vánoční barevnost bez změny rozměrů */
-.info-card {
+/* ----------------------------------------------------------
+   MODERNĚJŠÍ INFORMAČNÍ KARTY – beze změny rozměrů
+   ---------------------------------------------------------- */
+#sidebar .info-card {
     position: relative;
+    border: 1px solid rgba(173, 213, 232, .28);
+    border-radius: 18px;
     background:
-        linear-gradient(115deg, rgba(32, 91, 67, .24), transparent 45%),
-        linear-gradient(180deg, #17466a 0%, #0c3156 56%, #082241 100%);
-    border: 1px solid rgba(228, 196, 125, .48);
+        linear-gradient(130deg, rgba(255,255,255,.10), transparent 42%),
+        radial-gradient(ellipse at 100% 0%, rgba(73,154,166,.14), transparent 52%),
+        linear-gradient(155deg, #17466c 0%, #103454 50%, #092541 100%);
     box-shadow:
-        inset 0 1px 0 rgba(255,255,255,.13),
-        inset 0 -1px 0 rgba(0,0,0,.25),
-        0 7px 18px rgba(0,0,0,.32);
-    animation: zamet-card-glow 3.6s ease-in-out infinite;
+        inset 0 1px 0 rgba(255,255,255,.17),
+        inset 0 -1px 0 rgba(0,0,0,.22),
+        0 8px 18px rgba(0,0,0,.27);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
 }
 
-/* Světýlka po obvodu každé informační karty.
-   Pseudo-element je pod textem, takže nic nezakrývá. */
-.info-card::before {
+/* Jemné barevné akcenty jednotlivých karet */
+#sidebar > .info-card:nth-child(1) { border-color: rgba(232,199,127,.52); }
+#sidebar > .info-card:nth-child(2) { border-left: 3px solid #70d9ee; }
+#sidebar > .info-card:nth-child(3) { border-left: 3px solid #dce8f4; }
+#sidebar > .info-card:nth-child(4) { border-left: 3px solid #edcf72; }
+#sidebar > .info-card:nth-child(5) { border-left: 3px solid #ed837b; }
+#sidebar > .info-card:nth-child(6) { border-left: 3px solid #70d6a0; }
+#sidebar > .info-card:nth-child(7) { border-left: 3px solid #c79aef; }
+#sidebar > .info-card:nth-child(8) { border-left: 3px solid #75d7f0; }
+
+/* Skleněný odlesk nad pozadím karty */
+#sidebar .info-card::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset: 1px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(115deg, rgba(255,255,255,.09), transparent 34%, transparent 76%, rgba(255,255,255,.025));
+}
+
+/* Světýlka po obvodu karet – méně bodů a jemnější intenzita */
+#sidebar .info-card::before {
     content: "";
     position: absolute;
     z-index: 1;
@@ -90,123 +114,78 @@
     border-radius: inherit;
     pointer-events: none;
     background:
-        radial-gradient(circle at 8% 3px, #f5d98d 0 2px, transparent 4px),
-        radial-gradient(circle at 29% 3px, #e66c64 0 2px, transparent 4px),
-        radial-gradient(circle at 50% 3px, #73d49b 0 2px, transparent 4px),
-        radial-gradient(circle at 71% 3px, #f5d98d 0 2px, transparent 4px),
-        radial-gradient(circle at 92% 3px, #e66c64 0 2px, transparent 4px),
-        radial-gradient(circle at 8% calc(100% - 3px), #73d49b 0 2px, transparent 4px),
-        radial-gradient(circle at 29% calc(100% - 3px), #f5d98d 0 2px, transparent 4px),
-        radial-gradient(circle at 50% calc(100% - 3px), #e66c64 0 2px, transparent 4px),
-        radial-gradient(circle at 71% calc(100% - 3px), #73d49b 0 2px, transparent 4px),
-        radial-gradient(circle at 92% calc(100% - 3px), #f5d98d 0 2px, transparent 4px),
-        radial-gradient(circle at 3px 28%, #e66c64 0 2px, transparent 4px),
-        radial-gradient(circle at 3px 72%, #73d49b 0 2px, transparent 4px),
-        radial-gradient(circle at calc(100% - 3px) 28%, #f5d98d 0 2px, transparent 4px),
-        radial-gradient(circle at calc(100% - 3px) 72%, #e66c64 0 2px, transparent 4px);
-    opacity: .78;
-    filter: drop-shadow(0 0 3px rgba(245, 217, 141, .35));
-    animation: zamet-bulbs-blink 2.4s ease-in-out infinite alternate;
+        radial-gradient(circle at 10% 3px, #f3d48b 0 1.8px, transparent 3.5px),
+        radial-gradient(circle at 38% 3px, #e77970 0 1.8px, transparent 3.5px),
+        radial-gradient(circle at 66% 3px, #82d8a4 0 1.8px, transparent 3.5px),
+        radial-gradient(circle at 92% 3px, #f3d48b 0 1.8px, transparent 3.5px),
+        radial-gradient(circle at 10% calc(100% - 3px), #82d8a4 0 1.8px, transparent 3.5px),
+        radial-gradient(circle at 50% calc(100% - 3px), #f3d48b 0 1.8px, transparent 3.5px),
+        radial-gradient(circle at 90% calc(100% - 3px), #e77970 0 1.8px, transparent 3.5px);
+    opacity: .62;
+    filter: drop-shadow(0 0 3px rgba(245,217,141,.35));
+    animation: zamet-bulbs 3.1s ease-in-out infinite alternate;
 }
 
-/* Původní lesklý odlesk karty necháme, ale pod světýlky a obsahem */
-.info-card::after {
-    z-index: 0;
-}
-
-.info-card > .icon-box,
-.info-card > .card-content {
+#sidebar .info-card > .icon-box,
+#sidebar .info-card > .card-content {
     position: relative;
     z-index: 2;
 }
 
-/* Jemně odlišné blikání jednotlivých karet */
-#sidebar .info-card:nth-of-type(2n) { animation-delay: .6s; }
-#sidebar .info-card:nth-of-type(3n) { animation-delay: 1.2s; }
-#sidebar .info-card:nth-of-type(2n)::before { animation-delay: .8s; }
-#sidebar .info-card:nth-of-type(3n)::before { animation-delay: 1.5s; }
-
-/* Hodiny jako hlavní vánoční panel */
-.clock-card {
+/* Hodiny – lehce zvýrazněné jako hlavní karta */
+#sidebar .clock-card {
     background:
-        radial-gradient(ellipse at 50% 0%, rgba(76, 158, 118, .32), transparent 72%),
-        linear-gradient(150deg, #164b57 0%, #0b3154 62%, #082344 100%);
-    border: 1px solid rgba(241, 211, 143, .75);
+        radial-gradient(ellipse at 50% 0%, rgba(70,180,180,.23), transparent 72%),
+        linear-gradient(145deg, #15516a 0%, #0d3659 55%, #071f3d 100%);
+    border: 1px solid rgba(235,207,139,.68);
     box-shadow:
-        inset 0 1px 0 rgba(255,255,255,.18),
-        inset 0 0 22px rgba(228,196,125,.07),
-        0 0 0 1px rgba(228,196,125,.10),
-        0 8px 20px rgba(0,0,0,.34);
+        inset 0 1px 0 rgba(255,255,255,.22),
+        inset 0 0 24px rgba(80,207,207,.07),
+        0 9px 22px rgba(0,0,0,.32);
 }
 
-.clock-title {
+#sidebar .clock-title {
     color: #f0d99e;
-    letter-spacing: 2.4px;
-    text-shadow: 0 0 8px rgba(228,196,125,.22);
+    letter-spacing: 2px;
 }
 
-#clock {
+#sidebar #clock {
     color: #81ecf1;
-    text-shadow:
-        0 0 9px rgba(129,236,241,.48),
-        0 0 22px rgba(129,236,241,.18);
+    text-shadow: 0 0 10px rgba(129,236,241,.38), 0 0 20px rgba(129,236,241,.14);
 }
 
-/* Texty – sváteční teplejší odstíny */
-#nameday-title,
-#ua-title,
-#holiday-title,
-#countdown-title,
-#vacation-title,
-#weather-title { color: #c4d7e6; }
-
-#date { color: #fff8e9; }
-#nameday { color: #fff; }
-#ua-nameday { color: #ffda79; }
-#holiday { color: #ffaaa0; }
-#vacation { color: #e5c4ff; }
-
-#countdown {
-    color: #ffda83;
-    text-shadow:
-        0 0 8px rgba(255,218,131,.42),
-        0 0 20px rgba(255,190,84,.18);
+#sidebar #nameday-title,
+#sidebar #ua-title,
+#sidebar #holiday-title,
+#sidebar #countdown-title,
+#sidebar #vacation-title,
+#sidebar #weather-title {
+    color: #c4d9e9;
 }
 
-#countdown-title::before,
-#countdown-title::after {
-    content: "✦";
-    color: #f2c96f;
-    padding: 0 4px;
+#sidebar #date { color: #fff8e9; }
+#sidebar #nameday { color: #fff; }
+#sidebar #ua-nameday { color: #ffda79; }
+#sidebar #holiday { color: #ffaaa0; }
+#sidebar #vacation { color: #e5c4ff; }
+#sidebar #countdown {
+    color: #ffdc91;
+    text-shadow: 0 0 9px rgba(255,213,128,.27);
 }
 
-#weather::first-line { color: var(--xmas-ice); }
-
-/* Ikonky zachovají původní barvy, dostanou jemný zlatý lem */
-.icon-box {
-    border: 1px solid rgba(255, 225, 160, .42);
+#sidebar .icon-box {
+    border: 1px solid rgba(255,225,160,.35);
+    border-radius: 13px;
     box-shadow:
-        inset 0 1px 0 rgba(255,255,255,.30),
-        0 0 0 2px rgba(228,196,125,.06),
-        0 6px 14px rgba(0,0,0,.30);
+        inset 0 1px 0 rgba(255,255,255,.32),
+        0 5px 12px rgba(0,0,0,.25);
 }
 
-.icon-box.green {
-    box-shadow:
-        inset 0 1px 0 rgba(255,255,255,.3),
-        0 0 13px rgba(47, 207, 117, .20),
-        0 6px 14px rgba(0,0,0,.3);
-}
-
-.icon-box.red {
-    box-shadow:
-        inset 0 1px 0 rgba(255,255,255,.3),
-        0 0 13px rgba(220, 82, 72, .18),
-        0 6px 14px rgba(0,0,0,.3);
-}
-
-/* SNĚŽENÍ přes hlavní dashboard. Je průhledné a neblokuje kliknutí.
-   Prezentace zůstává čitelná; vločky mají nízkou intenzitu. */
+/* ----------------------------------------------------------
+   SNÍH A HVĚZDIČKY PŘES HLAVNÍ OBSAH
+   Oproti předchozí verzi: vločky cca o 20 % menší a řidší,
+   hvězdy méně časté a méně výrazné.
+   ---------------------------------------------------------- */
 #main {
     position: relative;
     isolation: isolate;
@@ -218,402 +197,160 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    z-index: 20;
-    background-repeat: repeat;
 }
 
-/* Větší, pomalejší vločky */
+/* Vločky – menší kresba uvnitř větších dlaždic = menší a řidší sněžení */
 #main::before {
-    opacity: .30;
+    z-index: 20;
+    opacity: .32;
     background-image:
-        radial-gradient(2.4px 2.4px at 24px 34px, rgba(255,255,255,.95) 98%, transparent),
-        radial-gradient(2px 2px at 130px 160px, rgba(255,255,255,.85) 98%, transparent),
-        radial-gradient(2.8px 2.8px at 220px 90px, rgba(255,255,255,.9) 98%, transparent),
-        radial-gradient(1.8px 1.8px at 310px 210px, rgba(255,255,255,.8) 98%, transparent);
-    background-size: 360px 300px, 420px 360px, 500px 430px, 330px 380px;
-    animation: zamet-snow-fall 20s linear infinite;
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 325 300'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(43 48) scale(.8)'%3E%3Cpath d='M0 -21V21M-18 -10L18 10M18 -10L-18 10M-6 -15L0 -21L6 -15M-6 15L0 21L6 15M-12 -13L-18 -10L-16 -3M12 13L18 10L16 3M12 -13L18 -10L16 -3M-12 13L-18 10L-16 3'/%3E%3C/g%3E%3Cg transform='translate(250 210) scale(.58)'%3E%3Cpath d='M0 -21V21M-18 -10L18 10M18 -10L-18 10M-6 -15L0 -21L6 -15M-6 15L0 21L6 15M-12 -13L-18 -10L-16 -3M12 13L18 10L16 3M12 -13L18 -10L16 -3M-12 13L-18 10L-16 3'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),
+      radial-gradient(circle at 52px 118px, rgba(255,255,255,.85) 0 1.4px, transparent 2.5px),
+      radial-gradient(circle at 225px 45px, rgba(255,255,255,.8) 0 1.4px, transparent 2.5px);
+    background-size: 325px 300px, 250px 220px, 300px 270px;
+    background-position: 0 -320px, 20px -210px, 120px -360px;
+    animation: zamet-snow-main 22s linear infinite;
+    filter: drop-shadow(0 1px 2px rgba(255,255,255,.24));
 }
 
-/* Drobné vločky, které padají rychleji */
+/* Hvězdy – jen několik drobných motivů, pomalé decentní blikání */
 #main::after {
-    opacity: .20;
+    z-index: 21;
+    opacity: .29;
     background-image:
-        radial-gradient(1.5px 1.5px at 40px 70px, rgba(255,255,255,.95) 98%, transparent),
-        radial-gradient(1.8px 1.8px at 180px 230px, rgba(255,255,255,.8) 98%, transparent),
-        radial-gradient(1.4px 1.4px at 290px 120px, rgba(255,255,255,.9) 98%, transparent);
-    background-size: 260px 250px, 340px 310px, 390px 350px;
-    animation: zamet-snow-fall-fast 12s linear infinite reverse;
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 340'%3E%3Cg fill='%23ffe9ad'%3E%3Cpath d='M40 16L44 31L59 36L44 41L40 56L35 41L20 36L35 31Z' opacity='.76'/%3E%3Cpath d='M250 180L253 191L264 195L253 199L250 210L246 199L235 195L246 191Z' opacity='.56'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 390px 340px;
+    background-position: 0 0;
+    animation: zamet-stars-main 4.6s ease-in-out infinite;
+    filter: drop-shadow(0 0 4px rgba(255,231,165,.42));
 }
 
-/* PRAVÁ PREZENTAČNÍ PLOCHA – žádný barevný filtr ani dekorace navíc */
-#content { background: #111827; }
-
-/* Časovač – zlatý sváteční kroužek */
+/* ----------------------------------------------------------
+   ČASOVAČ – zlatý sváteční kroužek
+   ---------------------------------------------------------- */
 #slideTimer {
-    border: 1px solid rgba(245, 215, 145, .9);
-    background: rgba(7, 32, 51, .88);
+    border: 1px solid rgba(245,215,145,.82);
+    background: rgba(7,32,51,.82);
     box-shadow:
-        0 0 0 3px rgba(228,196,125,.15),
-        0 0 18px rgba(228,196,125,.22),
-        0 5px 18px rgba(0,0,0,.42);
+        0 0 0 2px rgba(228,196,125,.12),
+        0 0 14px rgba(228,196,125,.17),
+        0 5px 18px rgba(0,0,0,.38);
 }
-
 .timer-progress { stroke: #f2d184; }
 #timerText { color: #fff2cf; }
 
-/* SPODNÍ LIŠTA – tmavě zelená se zlatým horním lemem a jemnými světly */
+/* ----------------------------------------------------------
+   SPODNÍ LIŠTA – původní modrá, ale také sníh, hvězdy a světla
+   ---------------------------------------------------------- */
 #ticker-bar {
     position: relative;
+    isolation: isolate;
     overflow: hidden;
-    background:
-        radial-gradient(ellipse at 50% 0%, rgba(67, 133, 87, .28), transparent 66%),
-        linear-gradient(180deg, #174b3c 0%, #082b2d 52%, #061b2b 100%);
-    border-top: 2px solid rgba(228,196,125,.78);
+    background: linear-gradient(180deg, #0B347E, #04142B);
+    border-top: 1px solid rgba(255,255,255,.08);
     box-shadow:
-        inset 0 1px 0 rgba(255,255,255,.10),
-        0 -7px 22px rgba(0,0,0,.40);
+        inset 0 1px 0 rgba(255,255,255,.05),
+        0 -8px 20px rgba(0,0,0,.40);
 }
 
-#ticker { color: #fff8e9; }
-.ticker-green { color: #75e0a2; }
-.ticker-yellow { color: #ffdc86; }
-.ticker-blue { color: #91e2f5; }
-.ticker-orange { color: #ffb96f; }
-.divider { color: rgba(239, 213, 158, .68); }
-
-/* Animace – vše běží lokálně v CSS, není potřeba žádný JavaScript */
-@keyframes zamet-snow-fall {
-    from {
-        background-position: 0 -320px, 0 -180px, 0 -430px, 0 -250px;
-    }
-    to {
-        background-position: -55px 680px, 70px 540px, -90px 720px, 45px 610px;
-    }
+/* Padající malé vločky a hvězdičky i přes spodní lištu */
+#ticker-bar::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    pointer-events: none;
+    opacity: .42;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 82'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M32 10V30M23 15L41 25M41 15L23 25M28 6L32 10L36 6M28 34L32 30L36 34'/%3E%3C/g%3E%3Cg fill='%23ffe9ad'%3E%3Cpath d='M122 8L125 18L135 21L125 24L122 34L119 24L109 21L119 18Z' opacity='.8'/%3E%3C/g%3E%3Ccircle cx='72' cy='58' r='1.4' fill='white'/%3E%3Ccircle cx='158' cy='48' r='1.3' fill='white'/%3E%3C/svg%3E");
+    background-size: 180px 82px;
+    animation: zamet-ticker-snow 14s linear infinite;
 }
 
-@keyframes zamet-snow-fall-fast {
-    from { background-position: 0 -250px, 0 -310px, 0 -350px; }
-    to   { background-position: 60px 650px, -70px 590px, 90px 700px; }
+/* Světelný řetěz pod horní hranou lišty */
+#ticker-bar::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+    top: 1px;
+    left: 0;
+    right: 0;
+    height: 13px;
+    border-top: 1px solid rgba(232,199,127,.46);
+    border-radius: 50% 50% 0 0;
+    background:
+        radial-gradient(circle at 4% 70%, #f5d98d 0 2px, transparent 4px),
+        radial-gradient(circle at 15% 35%, #e77970 0 2px, transparent 4px),
+        radial-gradient(circle at 27% 70%, #82d8a4 0 2px, transparent 4px),
+        radial-gradient(circle at 39% 35%, #f5d98d 0 2px, transparent 4px),
+        radial-gradient(circle at 51% 70%, #e77970 0 2px, transparent 4px),
+        radial-gradient(circle at 63% 35%, #82d8a4 0 2px, transparent 4px),
+        radial-gradient(circle at 75% 70%, #f5d98d 0 2px, transparent 4px),
+        radial-gradient(circle at 87% 35%, #e77970 0 2px, transparent 4px),
+        radial-gradient(circle at 97% 70%, #82d8a4 0 2px, transparent 4px);
+    filter: drop-shadow(0 0 4px rgba(245,217,141,.46));
+    animation: zamet-footer-lights 2.8s ease-in-out infinite alternate;
 }
 
-@keyframes zamet-bulbs-blink {
-    0%   { opacity: .42; filter: drop-shadow(0 0 1px rgba(245,217,141,.15)); }
-    45%  { opacity: .95; filter: drop-shadow(0 0 5px rgba(245,217,141,.62)); }
-    72%  { opacity: .62; }
-    100% { opacity: 1; filter: drop-shadow(0 0 7px rgba(245,217,141,.78)); }
+#ticker {
+    position: relative;
+    z-index: 3;
+    color: #fff;
+}
+.ticker-green { color: #20F078; }
+.ticker-yellow { color: #FFD43D; }
+.ticker-blue { color: #48BEFF; }
+.ticker-orange { color: #FF9800; }
+.divider { color: rgba(255,255,255,.35); }
+
+/* ----------------------------------------------------------
+   ANIMACE
+   ---------------------------------------------------------- */
+@keyframes zamet-snow-main {
+    from { background-position: 0 -320px, 20px -210px, 120px -360px; }
+    to   { background-position: 70px 820px, -50px 700px, 90px 760px; }
 }
 
-@keyframes zamet-card-glow {
-    0%, 100% { border-color: rgba(228,196,125,.34); }
-    50%      { border-color: rgba(244,218,151,.82); }
+@keyframes zamet-stars-main {
+    0%, 100% { opacity: .13; }
+    45%      { opacity: .34; }
+    70%      { opacity: .20; }
 }
 
-@keyframes zamet-garland-twinkle {
-    0%, 100% { opacity: .68; filter: drop-shadow(0 0 2px rgba(228,196,125,.35)); }
-    50%      { opacity: 1; filter: drop-shadow(0 0 8px rgba(228,196,125,.9)); }
+@keyframes zamet-ticker-snow {
+    from { background-position: 0 -82px; }
+    to   { background-position: 45px 164px; }
+}
+
+@keyframes zamet-footer-lights {
+    0%, 100% { opacity: .58; filter: drop-shadow(0 0 2px rgba(245,217,141,.26)); }
+    50%      { opacity: .98; filter: drop-shadow(0 0 6px rgba(245,217,141,.72)); }
+}
+
+@keyframes zamet-garland {
+    0%, 100% { opacity: .68; }
+    50%      { opacity: 1; }
+}
+
+@keyframes zamet-bulbs {
+    0%, 100% { opacity: .42; }
+    50%      { opacity: .70; }
 }
 
 @keyframes zamet-star-twinkle {
-    0%, 100% { opacity: .55; transform: scale(.88) rotate(-8deg); }
-    50%      { opacity: 1; transform: scale(1.18) rotate(8deg); }
+    0%, 100% { opacity: .48; transform: scale(.92) rotate(-6deg); }
+    50%      { opacity: .95; transform: scale(1.12) rotate(6deg); }
 }
 
-/* Respektování nastavení omezených animací */
 @media (prefers-reduced-motion: reduce) {
     #main::before,
     #main::after,
     #sidebar::before,
     #sidebar::after,
-    .info-card,
-    .info-card::before {
+    #sidebar .info-card::before,
+    #ticker-bar::before,
+    #ticker-bar::after {
         animation: none !important;
     }
-}
-
-/* ==========================================================
-   MODERNÍ INFORMAČNÍ PANELY – V4
-   Pouze vizuální úpravy. Rozměry, pozice a breakpointy beze změny.
-   ========================================================== */
-
-/* Jemnější skleněný povrch a čistší hrany */
-#sidebar .info-card {
-    box-sizing: border-box;
-    border: 1px solid rgba(190, 220, 244, .20);
-    border-radius: 18px;
-    background:
-        linear-gradient(132deg, rgba(255,255,255,.13) 0%, rgba(255,255,255,.035) 24%, transparent 48%),
-        linear-gradient(155deg, #17466c 0%, #103558 48%, #092541 100%);
-    box-shadow:
-        inset 0 1px 0 rgba(255,255,255,.19),
-        inset 0 -1px 0 rgba(0,0,0,.28),
-        0 8px 20px rgba(0,0,0,.25),
-        0 2px 5px rgba(0,0,0,.18);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-}
-
-/* Zachováme světýlka, ale zjemníme jejich intenzitu a necháme je po okraji */
-#sidebar .info-card::before {
-    opacity: .48;
-    filter: drop-shadow(0 0 3px rgba(245,217,141,.30));
-}
-
-#sidebar .info-card::after {
-    inset: 1px;
-    border-radius: inherit;
-    background:
-        linear-gradient(115deg, rgba(255,255,255,.10), transparent 34%, transparent 72%, rgba(255,255,255,.025));
-    z-index: 0;
-}
-
-/* Jemný barevný akcent na levém okraji jednotlivých karet */
-#sidebar > .info-card:nth-child(1) {
-    --panel-accent: #e8c77f;
-    background:
-        radial-gradient(ellipse at 50% 0%, rgba(73,177,163,.22), transparent 70%),
-        linear-gradient(145deg, #174e61 0%, #103754 54%, #092541 100%);
-    border-color: rgba(232,199,127,.40);
-    box-shadow:
-        inset 3px 0 0 rgba(232,199,127,.88),
-        inset 0 1px 0 rgba(255,255,255,.20),
-        0 9px 22px rgba(0,0,0,.28);
-}
-
-#sidebar > .info-card:nth-child(2) { --panel-accent: #6fd8ed; }
-#sidebar > .info-card:nth-child(3) { --panel-accent: #e5eaf2; }
-#sidebar > .info-card:nth-child(4) { --panel-accent: #f0d16f; }
-#sidebar > .info-card:nth-child(5) { --panel-accent: #ec8278; }
-#sidebar > .info-card:nth-child(6) { --panel-accent: #70d69b; }
-#sidebar > .info-card:nth-child(7) { --panel-accent: #c99af1; }
-#sidebar > .info-card:nth-child(8) { --panel-accent: #78d9f3; }
-
-#sidebar > .info-card:not(.clock-card) {
-    box-shadow:
-        inset 3px 0 0 var(--panel-accent),
-        inset 0 1px 0 rgba(255,255,255,.16),
-        inset 0 -1px 0 rgba(0,0,0,.22),
-        0 8px 18px rgba(0,0,0,.24);
-}
-
-/* Modernější ikonové dlaždice bez změny jejich velikosti */
-#sidebar .icon-box {
-    border: 1px solid rgba(255,255,255,.25);
-    border-radius: 13px;
-    box-shadow:
-        inset 0 1px 0 rgba(255,255,255,.34),
-        inset 0 -5px 10px rgba(0,0,0,.10),
-        0 5px 12px rgba(0,0,0,.24);
-}
-
-/* Čitelnější štítky a decentní rozestupy textů */
-#sidebar #nameday-title,
-#sidebar #ua-title,
-#sidebar #holiday-title,
-#sidebar #countdown-title,
-#sidebar #vacation-title,
-#sidebar #weather-title,
-#sidebar .clock-title {
-    color: #c4d9ec;
-    letter-spacing: 1.35px;
-    text-shadow: 0 1px 2px rgba(0,0,0,.20);
-}
-
-#sidebar #date,
-#sidebar #nameday,
-#sidebar #ua-nameday,
-#sidebar #holiday,
-#sidebar #vacation,
-#sidebar #weather,
-#sidebar #countdown,
-#sidebar #clock {
-    text-shadow: 0 1px 2px rgba(0,0,0,.24);
-}
-
-/* Zlatý odpočet zůstane dominantní, ale bez přehnaného neonového efektu */
-#sidebar #countdown {
-    color: #ffdc91;
-    text-shadow: 0 0 10px rgba(255,213,128,.25);
-}
-
-/* Jemná animace rámečku – nízký kontrast, aby nerušila obsah */
-@keyframes zamet-card-glow {
-    0%, 100% { border-color: rgba(190,220,244,.18); }
-    50%      { border-color: rgba(232,199,127,.45); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    #sidebar .info-card {
-        animation: none !important;
-    }
-}
-
-/* ==========================================================
-   MODERN PANELY V5 – VÝRAZNĚJŠÍ REDESIGN
-   Přepsání předchozích jemných efektů, bez změny rozměrů.
-   ========================================================== */
-
-/* Každá karta má nyní jasnější hloubku, kontrast a barevný akcent. */
-#sidebar > .info-card {
-    position: relative;
-    box-sizing: border-box;
-    border: 1px solid rgba(164, 213, 235, .38);
-    border-radius: 19px;
-    background:
-        radial-gradient(ellipse at 100% 0%, rgba(84, 162, 190, .22), transparent 48%),
-        linear-gradient(145deg, #17466c 0%, #103454 48%, #071f3a 100%);
-    box-shadow:
-        inset 4px 0 0 var(--panel-accent, #83d8ed),
-        inset 0 1px 0 rgba(255,255,255,.19),
-        inset 0 -12px 24px rgba(0,0,0,.16),
-        0 10px 24px rgba(0,0,0,.34),
-        0 0 0 1px rgba(255,255,255,.035);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    animation: zamet-card-glow-v5 4.5s ease-in-out infinite;
-}
-
-/* Barevné akcenty jednotlivých informací – jemně odlišují karty. */
-#sidebar > .info-card:nth-child(1) { --panel-accent: #e8c77f; }
-#sidebar > .info-card:nth-child(2) { --panel-accent: #63d8f1; }
-#sidebar > .info-card:nth-child(3) { --panel-accent: #dce8f4; }
-#sidebar > .info-card:nth-child(4) { --panel-accent: #f2cf63; }
-#sidebar > .info-card:nth-child(5) { --panel-accent: #ff827b; }
-#sidebar > .info-card:nth-child(6) { --panel-accent: #65d89c; }
-#sidebar > .info-card:nth-child(7) { --panel-accent: #c99af1; }
-#sidebar > .info-card:nth-child(8) { --panel-accent: #70d9f4; }
-
-/* Rozdílné barevné světlo v pravém horním rohu karet. */
-#sidebar > .info-card:nth-child(2) {
-    background:
-        radial-gradient(ellipse at 100% 0%, rgba(67, 190, 220, .24), transparent 50%),
-        linear-gradient(145deg, #16476b 0%, #0e3152 52%, #071f3b 100%);
-}
-#sidebar > .info-card:nth-child(3) {
-    background:
-        radial-gradient(ellipse at 100% 0%, rgba(213, 230, 245, .18), transparent 48%),
-        linear-gradient(145deg, #174568 0%, #0f3151 52%, #071f3b 100%);
-}
-#sidebar > .info-card:nth-child(4) {
-    background:
-        radial-gradient(ellipse at 100% 0%, rgba(243, 204, 91, .20), transparent 48%),
-        linear-gradient(145deg, #174568 0%, #0f3151 52%, #071f3b 100%);
-}
-#sidebar > .info-card:nth-child(5) {
-    background:
-        radial-gradient(ellipse at 100% 0%, rgba(239, 112, 103, .20), transparent 48%),
-        linear-gradient(145deg, #174568 0%, #0f3151 52%, #071f3b 100%);
-}
-#sidebar > .info-card:nth-child(6) {
-    background:
-        radial-gradient(ellipse at 100% 0%, rgba(77, 207, 135, .23), transparent 48%),
-        linear-gradient(145deg, #174568 0%, #0f3151 52%, #071f3b 100%);
-}
-#sidebar > .info-card:nth-child(7) {
-    background:
-        radial-gradient(ellipse at 100% 0%, rgba(180, 118, 231, .22), transparent 48%),
-        linear-gradient(145deg, #174568 0%, #0f3151 52%, #071f3b 100%);
-}
-#sidebar > .info-card:nth-child(8) {
-    background:
-        radial-gradient(ellipse at 100% 0%, rgba(76, 195, 231, .22), transparent 48%),
-        linear-gradient(145deg, #174568 0%, #0f3151 52%, #071f3b 100%);
-}
-
-/* Hodiny mají nejsilnější vizuální důraz. */
-#sidebar > .clock-card {
-    background:
-        radial-gradient(ellipse at 50% 0%, rgba(69, 197, 194, .30), transparent 72%),
-        linear-gradient(145deg, #15516a 0%, #0d3659 55%, #071f3d 100%);
-    border-color: rgba(235, 207, 139, .70);
-    box-shadow:
-        inset 4px 0 0 #e8c77f,
-        inset 0 1px 0 rgba(255,255,255,.24),
-        inset 0 0 30px rgba(80, 207, 207, .08),
-        0 12px 28px rgba(0,0,0,.38),
-        0 0 18px rgba(70, 190, 190, .10);
-}
-
-/* Světýlka zůstávají na okraji, ale karta má čistší povrch. */
-#sidebar > .info-card::before {
-    opacity: .68;
-    filter: drop-shadow(0 0 4px rgba(255,220,150,.52));
-}
-#sidebar > .info-card::after {
-    border-radius: inherit;
-    background:
-        linear-gradient(115deg, rgba(255,255,255,.12), transparent 30%, transparent 76%, rgba(255,255,255,.035));
-    z-index: 0;
-}
-
-/* Ikonové dlaždice budou ostřejší, s výraznějším sklem. */
-#sidebar .icon-box {
-    border-radius: 14px;
-    border: 1px solid rgba(255,255,255,.34);
-    box-shadow:
-        inset 0 1px 0 rgba(255,255,255,.42),
-        inset 0 -7px 12px rgba(0,0,0,.13),
-        0 7px 15px rgba(0,0,0,.30),
-        0 0 0 3px rgba(255,255,255,.035);
-}
-
-/* Čitelnější štítky a čistší typografie. */
-#sidebar #nameday-title,
-#sidebar #ua-title,
-#sidebar #holiday-title,
-#sidebar #countdown-title,
-#sidebar #vacation-title,
-#sidebar #weather-title,
-#sidebar .clock-title {
-    color: #c9deef;
-    letter-spacing: 1.45px;
-    text-shadow: 0 1px 3px rgba(0,0,0,.42);
-}
-#sidebar #date,
-#sidebar #nameday,
-#sidebar #ua-nameday,
-#sidebar #holiday,
-#sidebar #vacation,
-#sidebar #weather,
-#sidebar #countdown,
-#sidebar #clock {
-    text-shadow: 0 2px 4px rgba(0,0,0,.38);
-}
-#sidebar #countdown {
-    color: #ffdc8a;
-    text-shadow: 0 0 12px rgba(255,211,119,.32), 0 2px 4px rgba(0,0,0,.38);
-}
-
-@keyframes zamet-card-glow-v5 {
-    0%, 100% {
-        border-color: rgba(164, 213, 235, .30);
-        box-shadow:
-            inset 4px 0 0 var(--panel-accent, #83d8ed),
-            inset 0 1px 0 rgba(255,255,255,.17),
-            inset 0 -12px 24px rgba(0,0,0,.16),
-            0 10px 22px rgba(0,0,0,.32);
-    }
-    50% {
-        border-color: rgba(235, 211, 158, .78);
-        box-shadow:
-            inset 4px 0 0 var(--panel-accent, #83d8ed),
-            inset 0 1px 0 rgba(255,255,255,.22),
-            inset 0 -12px 24px rgba(0,0,0,.16),
-            0 11px 25px rgba(0,0,0,.35),
-            0 0 12px rgba(232, 199, 127, .16);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    #sidebar > .info-card { animation: none !important; }
-}
-
-
-/* Výraznější sněžení – stále průhledné a bez zásahu do ovládání. */
-#main::before {
-    opacity: .48;
-    filter: drop-shadow(0 1px 2px rgba(255,255,255,.28));
-}
-#main::after {
-    opacity: .34;
-    filter: drop-shadow(0 1px 2px rgba(255,255,255,.22));
 }
