@@ -8,6 +8,7 @@ const CONFIG = {
     // Slideshow
     // =========================
     slides: [
+         { url: "doplnky.jpg", type: "image", duration: 15 },
         { url: "tmobile.jpg", type: "image", duration: 15 },
         { url: "vecirek.jpg", type: "image", duration: 15 },
         { url: "soutez1.jpg", type: "image", duration: 15 },
