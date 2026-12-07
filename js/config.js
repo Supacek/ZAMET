@@ -11,7 +11,7 @@ const CONFIG = {
          { url: "doplnky.jpg", type: "image", duration: 15 },
         { url: "tmobile.jpg", type: "image", duration: 15 },
         { url: "vecirek.jpg", type: "image", duration: 15 },
-        { url: "soutez1.jpg", type: "image", duration: 15 }
+        { url: "vyherci.jpg", type: "image", duration: 15 }
         //{ url: "huslesvarec.jpg", type: "image", duration: 10 },
        // { url: "kolegwide4.jpg", type: "image", duration: 10 }
     ],
